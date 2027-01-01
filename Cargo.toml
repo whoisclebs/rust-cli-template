@@ -1,0 +1,23 @@
+[package]
+name = "my-project"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Describe your command in one sentence."
+license = "MIT"
+repository = "https://github.com/whoisclebs/rust-cli-template"
+include = ["/src", "/README.md", "/LICENSE"]
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+
+[profile.release]
+lto = true
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"
+unwrap_used = "warn"
